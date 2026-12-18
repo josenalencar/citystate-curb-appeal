@@ -1,0 +1,30 @@
+{
+ "name": "Dog park",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Dog park.fbx"
+  },
+  {
+   "key": "size",
+   "value": "4"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "id": "9dafa5db1bfb4105962371785aaf73df",
+ "title": "Curb Appeal",
+ "description": "Residential lots that look cared for: gardens, porches, patios, pools and courtyards, matched to each income level.\n\nContent only, no code. Sources and Blender generators: github.com/josenalencar/citystate-curb-appeal",
+ "author": "José Alencar",
+ "version": "1.0.0",
+ "visibility": "public",
+ "dependencies": []
+}

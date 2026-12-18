@@ -1,0 +1,34 @@
+{
+ "name": "Hot tub deck",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Hot tub deck.fbx"
+  },
+  {
+   "key": "size",
+   "value": "2"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  },
+  {
+   "key": "houseOnly",
+   "value": "true"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "Courtyard trees and benches",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Courtyard trees and benches.fbx"
+  },
+  {
+   "key": "size",
+   "value": "2"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "LC,MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  }
+ ]
+}

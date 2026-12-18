@@ -1,0 +1,30 @@
+{
+ "name": "Balcony flower boxes",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Balcony flower boxes.fbx"
+  },
+  {
+   "key": "size",
+   "value": "1"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "LC,MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "Balcony"
+  }
+ ]
+}

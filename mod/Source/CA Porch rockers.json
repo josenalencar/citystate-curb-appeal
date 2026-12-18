@@ -1,0 +1,34 @@
+{
+ "name": "Porch rockers",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Porch rockers.fbx"
+  },
+  {
+   "key": "size",
+   "value": "1"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "LC,MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  },
+  {
+   "key": "houseOnly",
+   "value": "true"
+  }
+ ]
+}

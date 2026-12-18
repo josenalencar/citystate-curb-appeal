@@ -1,0 +1,30 @@
+{
+ "name": "Resort pool",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Resort pool.fbx"
+  },
+  {
+   "key": "size",
+   "value": "5"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  }
+ ]
+}

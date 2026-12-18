@@ -1,0 +1,30 @@
+{
+ "name": "Courtyard fire lounge",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Courtyard fire lounge.fbx"
+  },
+  {
+   "key": "size",
+   "value": "3"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  }
+ ]
+}

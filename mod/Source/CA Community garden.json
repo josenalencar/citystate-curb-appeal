@@ -1,0 +1,30 @@
+{
+ "name": "Community garden",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Community garden.fbx"
+  },
+  {
+   "key": "size",
+   "value": "3"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "LC,MC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  }
+ ]
+}

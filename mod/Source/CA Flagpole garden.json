@@ -1,0 +1,34 @@
+{
+ "name": "Flagpole garden",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Flagpole garden.fbx"
+  },
+  {
+   "key": "size",
+   "value": "2"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "LC,MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  },
+  {
+   "key": "houseOnly",
+   "value": "true"
+  }
+ ]
+}

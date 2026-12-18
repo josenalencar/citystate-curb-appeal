@@ -1,0 +1,34 @@
+{
+ "name": "Lamp post and planters",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Lamp post and planters.fbx"
+  },
+  {
+   "key": "size",
+   "value": "1"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell,Sidewalk"
+  },
+  {
+   "key": "houseOnly",
+   "value": "true"
+  }
+ ]
+}

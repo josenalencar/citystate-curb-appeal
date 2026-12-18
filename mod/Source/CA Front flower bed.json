@@ -1,0 +1,34 @@
+{
+ "name": "Front flower bed",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Front flower bed.fbx"
+  },
+  {
+   "key": "size",
+   "value": "2"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "LC,MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell"
+  },
+  {
+   "key": "houseOnly",
+   "value": "true"
+  }
+ ]
+}

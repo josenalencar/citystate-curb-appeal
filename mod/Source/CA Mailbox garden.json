@@ -1,0 +1,34 @@
+{
+ "name": "Mailbox garden",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Mailbox garden.fbx"
+  },
+  {
+   "key": "size",
+   "value": "1"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "LC,MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "LotCell,Sidewalk"
+  },
+  {
+   "key": "houseOnly",
+   "value": "true"
+  }
+ ]
+}

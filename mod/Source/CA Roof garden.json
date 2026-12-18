@@ -1,0 +1,30 @@
+{
+ "name": "Roof garden",
+ "category": "prop",
+ "values": [
+  {
+   "key": "mesh",
+   "value": "props/Roof garden.fbx"
+  },
+  {
+   "key": "size",
+   "value": "3"
+  },
+  {
+   "key": "placeable",
+   "value": "true"
+  },
+  {
+   "key": "decoration",
+   "value": "true"
+  },
+  {
+   "key": "estates",
+   "value": "LC,MC,UC"
+  },
+  {
+   "key": "spots",
+   "value": "Roof"
+  }
+ ]
+}
