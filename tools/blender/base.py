@@ -64,7 +64,9 @@ class M:
         for ring, rev in ((top, False), (bot, True)):
             f = bm.faces.new(list(reversed(ring)) if rev else ring); f.material_index = ci
     def save(s, name, far=False):
-        bmesh.ops.recalc_face_normals(s.bm, faces=s.bm.faces)
+        cl = s.bm.faces.layers.int.get('card')
+        bmesh.ops.recalc_face_normals(s.bm, faces=[f for f in s.bm.faces if cl is None or not f[cl]])
+        if 'POST' in globals(): POST(s)
         if not s.bm.loops.layers.uv.get('UVMap'): s.bm.loops.layers.uv.new('UVMap')
         me = bpy.data.meshes.new(name); s.bm.to_mesh(me); uvl = me.uv_layers['UVMap']
         if ATLAS:

@@ -29,17 +29,26 @@ You don't need a mod for this. The game's lot designer (the zoning tool) has a t
 
 These are screenshots from a city that loaded with the mod. Nobody placed anything: the game furnished the lots itself. After one load, the city had 205 of these props across 23 of the 25 kinds.
 
-![A fire pit with Adirondack chairs behind a house](docs/images/city_fire_pit_circle.jpg)
+![A mailbox garden at the kerb of a middle-income home](docs/images/city_mailbox_garden.jpg)
 
-![A courtyard fire lounge under string lights](docs/images/city_courtyard_fire_lounge.jpg)
+![Two rocking chairs on a small porch deck](docs/images/city_porch_rockers.jpg)
 
-![A hot tub deck, and a mailbox garden at the kerb](docs/images/city_hot_tub_deck.jpg)
+![A hot tub deck behind a house, and a mailbox garden at the kerb](docs/images/city_hot_tub_deck.jpg)
 
-![A resort pool with a cabana beside an apartment building](docs/images/city_resort_pool.jpg)
+![Topiary pairs in front of a high-income home](docs/images/city_topiary_pair.jpg)
 
-![A roof terrace and roof gardens on an apartment roof](docs/images/city_roof_terrace.jpg)
+![Apartment roofs with roof gardens and roof terraces, and a resort pool below](docs/images/city_rooftops.jpg)
 
-![A pair of topiaries in front of a high-income home](docs/images/city_topiary_pair.jpg)
+![Roof garden planters next to the building's AC units](docs/images/city_roof_garden.jpg)
+
+![Raised beds in a community garden](docs/images/city_community_garden.jpg)
+
+![A lamp post with planters on the sidewalk](docs/images/city_lamp_post.jpg)
+
+## Changes
+
+- **1.1.0**: every prop now uses the game's own textures, so they match the vanilla props. Wood, pavers, pool water, roof tiles, soil and clipped hedges come from the game's prop atlas. Plants and flowers are cut-out leaf and flower sprites from the same atlas instead of coloured blocks. The porch rockers, picket fence, vegetable beds and balcony set were rebuilt.
+- **1.0.0**: first release.
 
 ## Install
 
@@ -63,7 +72,7 @@ The script runs these steps:
 
 1. Copy `mod/` into `Mods/CurbAppeal`.
 2. Export the game's prop atlas with `-modtemplate`, using the temporary item in `tools/templates/`.
-3. `tools/blender/props.py` builds the props at real size and snaps their flat colours onto texels of the atlas. `tools/blender/base.py` holds the mesh helpers, shared with [Industrial Campus](https://github.com/josenalencar/citystate-industrial-campus).
+3. `tools/blender/props.py` builds the props at real size. Wood, stone, water, hedge, soil and roof surfaces are box-projected onto those textures in the atlas; plants are double-sided cards cut from its leaf and flower sprites (alpha); the few painted parts snap to flat texels. `tools/blender/base.py` holds the mesh helpers, shared with [Industrial Campus](https://github.com/josenalencar/citystate-industrial-campus).
 4. Build the packages with `-modbuild` and check them with `-modcheck`.
 
 To render previews, run the game with `-modpreview "<Mods>/CurbAppeal"`.
