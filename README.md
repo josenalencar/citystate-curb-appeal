@@ -43,7 +43,7 @@ These are screenshots from a city that loaded with the mod. Nobody placed anythi
 
 ## Install
 
-- **Steam Workshop:** subscribe to Curb Appeal.
+- **Steam Workshop:** subscribe to [Curb Appeal](https://steamcommunity.com/sharedfiles/filedetails/?id=3858330635).
 - **From source:** build it with `tools/build.sh` (below); it writes the mod straight into the game's `Mods` folder.
 
 ## Build from source
