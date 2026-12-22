@@ -6,13 +6,21 @@ from mathutils import Vector, Matrix
 ARGS = sys.argv[sys.argv.index('--') + 1:]; OUT = ARGS[0]; ATLAS = ARGS[1] if len(ARGS) > 1 else None; os.makedirs(OUT, exist_ok=True)
 import numpy as np
 UVS = {}
+def texture(path):   # an image as compact bytes, freed at once: reading .pixels[:] as a list takes ten gigabytes for an 8192 atlas
+    im = bpy.data.images.load(path); w, h = im.size; a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im)
+    a *= 255; a += .5; return a.astype(np.uint8).reshape(h, w, 4)
 if ATLAS:   # flat-colour texels of the Prop_0 atlas: 3x3 uniform neighbourhoods, sampled on a grid
-    im = bpy.data.images.load(ATLAS); w, h = im.size; px = np.array(im.pixels[:], dtype=np.float32).reshape(h, w, 4)[:, :, :3]
-    st = max(1, w // 512); g = px[::st, ::st]; gh, gw = g.shape[:2]
+    px = texture(ATLAS); h, w = px.shape[:2]
+    st = max(1, w // 1024); g = px[st // 2::st, st // 2::st, :3].astype(np.float32) / 255; gh, gw = g.shape[:2]   # sampled where uv_for points
     var = np.zeros((gh, gw), np.float32)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1): var = np.maximum(var, np.abs(np.roll(np.roll(g, dy, 0), dx, 1) - g).sum(2))
-    ok = var < 0.03; ys, xs = np.nonzero(ok); cols = g[ys, xs]; print('ATLAS', w, h, 'flat texels', len(xs))
+    # a spot is used only if it is opaque (the game cuts away what is not, and far away the texels around it blend in), not metallic, not in baked shade
+    mp = texture(ATLAS.replace('albedo', 'mask')); q_ = mp.shape[0] / gw; ii = ((np.arange(gw) + .5) * q_).astype(int); mg = mp[ii][:, ii].astype(np.float32) / 255; del mp   # metal, occlusion, -, smoothness
+    full = px[:, :, 3].reshape(gh, st, gw, st).min(axis=(1, 3)) > 252; solid = full.copy(); del px   # every texel of the cell
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1): solid &= np.roll(np.roll(full, dy, 0), dx, 1)
+    ok = (var < 0.06) & solid & (mg[:, :, 0] < .1) & (mg[:, :, 1] > .8) & (mg[:, :, 3] < .93); ys, xs = np.nonzero(ok); cols = g[ys, xs]; print('ATLAS', w, h, 'flat texels', len(xs))
 def uv_for(c):
     if c in UVS: return UVS[c]
     t = np.array(PAL[c], np.float32); i = int(np.argmin(((cols - t) ** 2).sum(1))); y, x = ys[i] * st + st // 2, xs[i] * st + st // 2

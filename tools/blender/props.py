@@ -172,10 +172,20 @@ for k, x in enumerate((-1.3, 0, 1.3)):
         else: clump(m, rnd.choice(GREENS), x, y, 0.42, 0.5, 3, 25, rnd.random() * 6)                          # lettuce, greens
 m.cyl('teal', (2.0, 1.0, 0.3), 0.25, 0.6, 'Z', 12); m.save('Raised vegetable beds')
 
-m = M(); m.cyl('stone', (0, 0, 0.02), 2.3, 0.04, 'Z', 24)
+def fire(m, x, y, z, h, cols, seed=1):   # tongues of flame: bent, tapering, the inner ones brighter
+    r = random.Random(seed)
+    for k in range(7):
+        a = 6.283 * k / 6; c = cols[0] if k < 6 else cols[1]; d = h * .2 if k < 6 else 0; hh = h * (r.uniform(.5, .8) if k < 6 else 1); w = h * (.13 if k < 6 else .19); cx, cy = x + d * math.cos(a), y + d * math.sin(a); sw = r.uniform(-.12, .12) * h; prev = None
+        for j in range(8):
+            t = j / 7; q = w * (math.sin(math.pi * min(1, t * .95 + .16)) ** 1.1) * (1 - .55 * t) + .002; ox = sw * t * t - d * .5 * t * math.cos(a); oy = sw * t - d * .5 * t * math.sin(a)
+            ring = [m.bm.verts.new((cx + ox + q * math.cos(6.283 * i / 9), cy + oy + q * math.sin(6.283 * i / 9), z + hh * t)) for i in range(9)]
+            if prev:
+                for i in range(9): f = m.bm.faces.new([prev[i], prev[(i + 1) % 9], ring[(i + 1) % 9], ring[i]]); f.material_index = m.mi(c); f.smooth = True
+            prev = ring
+m = M(); m.cyl('stone', (0, 0, 0.02), 2.3, 0.04, 'Z', 48)
 for k in range(10):
     a = 2 * math.pi * k / 10; m.box('stone', (0.55 * math.cos(a), 0.55 * math.sin(a), 0.2), (0.32, 0.22, 0.4), a)
-m.cyl('soil', (0, 0, 0.2), 0.45, 0.3, 'Z', 12); sph(m, 'flame', (0, 0, 0.42), 0.22, 1.3)
+m.cyl('soil', (0, 0, 0.2), 0.45, 0.3, 'Z', 12); fire(m, 0, 0, 0.33, 0.62, ('flame', 'yellow'))
 for k, c in enumerate(('red', 'teal', 'white', 'yellow')):
     a = math.pi / 4 + k * math.pi / 2; adirondack(m, 1.55 * math.cos(a), 1.55 * math.sin(a), a - math.pi / 2, c)
 m.save('Fire pit circle')
